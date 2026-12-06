@@ -36,6 +36,12 @@ function setupNavigation() {
     navigation.innerHTML = settings.links;
     header.append(navigation);
   }
+  if (!navigation.querySelector(settings.action)) {
+    const defaults = document.createElement('template');
+    defaults.innerHTML = settings.links;
+    const primaryAction = defaults.content.querySelector(settings.action);
+    if (primaryAction) navigation.append(primaryAction);
+  }
   const mobileSource = header.querySelector('.mobileMenu') || navigation;
   const trigger = header.querySelector('.menu-toggle,.menuBtn,button.menu') || document.createElement('button');
   if (!trigger.isConnected) bar.append(trigger);
