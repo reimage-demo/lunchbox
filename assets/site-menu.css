@@ -55,3 +55,14 @@ html body .mn-header .mn-trigger {position:static;display:flex!important;flex-di
 }
 @media (min-width:981px) { .mn-header .mn-desktop-actions .mn-desktop-profiles {gap:2.5px} }
 #mobile-site-menu .mn-action {font-size:1.1875rem;font-weight:700}
+
+/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+@media (min-width: 981px) and (hover: hover) and (pointer: fine) {
+  :is(header .main-nav > a:not(.nav-cta)):hover:not(:focus-visible) {
+    color: color-mix(in srgb, var(--brand-red, #f21f26) 74%, white) !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
