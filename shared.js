@@ -1,34 +1,5 @@
 (function () {
   const page = document.body.dataset.page;
-  const toggle = document.querySelector("[data-menu-toggle]");
-  const nav = document.querySelector("[data-nav]");
-
-  function setMenu(open) {
-    if (!toggle || !nav) return;
-    nav.classList.toggle("open", open);
-    document.body.classList.toggle("nav-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute(
-      "aria-label",
-      open ? "Close navigation" : "Open navigation",
-    );
-  }
-
-  toggle?.addEventListener("click", () =>
-    setMenu(!nav.classList.contains("open")),
-  );
-  nav
-    ?.querySelectorAll("a, button")
-    .forEach((control) =>
-      control.addEventListener("click", () => setMenu(false)),
-    );
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenu(false);
-  });
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 980) setMenu(false);
-  });
-
   document.querySelectorAll("[data-nav] a").forEach((link) => {
     if (link.dataset.page === page) link.classList.add("active");
   });
