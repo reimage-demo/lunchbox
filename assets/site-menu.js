@@ -107,9 +107,24 @@ function setupNavigation() {
       const desktop = profiles();
       desktop.classList.add('mn-desktop-profiles');
       const desktopAction = navigation.querySelector(settings.action) || (header.contains(action) && action);
-      if (desktopAction) desktopAction.before(desktop);
-      else if (navigation.classList.contains('mn-hidden')) bar.append(desktop);
-      else navigation.append(desktop);
+      if (desktopAction) {
+        const controls = document.createElement('div');
+        controls.className = 'mn-desktop-actions';
+        desktopAction.before(controls);
+        controls.append(desktop, desktopAction);
+        const cart = header.querySelector('.header-cart');
+        if (cart) {
+          const marker = document.createComment('cart position');
+          cart.before(marker);
+          const wide = matchMedia('(min-width: 981px)');
+          const positionCart = () => {
+            if (wide.matches) controls.append(cart);
+            else marker.after(cart);
+          };
+          positionCart();
+          wide.addEventListener('change', positionCart);
+        }
+      } else bar.append(desktop);
     }
   }
   const root = document.documentElement;
